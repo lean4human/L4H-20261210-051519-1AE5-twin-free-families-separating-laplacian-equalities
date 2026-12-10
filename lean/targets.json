@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-051519-1AE5-twin-free-families-separating-laplacian-equalities",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a sequence $(G_i)_{i\\in\\mathbb{N}}$ of pairwise nonisomorphic finite, simple, connected, twin-free graphs such that for every $i$ exactly one of $\\operatorname{mm}_L(G_i)=\\dim(G_i)$ and $\\operatorname{mm}_Q(G_i)=\\dim(G_i)$ holds?",
+          "title": "Alfuraidan–Khan–Sauras-Altuzarra Problem 30 on Laplacian equalities in twin-free graphs",
+          "value": "The question asks whether the Laplacian and signless Laplacian equality criteria can separate on infinitely many graphs in the absence of vertex twins."
+        },
+        "zh": {
+          "statement": "是否存在由两两不同构的有限连通无孪生简单图组成的序列 $(G_i)_{i\\in\\mathbb{N}}$，使得对每个 $i$，$\\operatorname{mm}_L(G_i)=\\dim(G_i)$ 与 $\\operatorname{mm}_Q(G_i)=\\dim(G_i)$ 恰有一个成立？",
+          "title": "Alfuraidan、Khan 与 Sauras-Altuzarra 关于无孪生图的拉普拉斯等式问题 30",
+          "value": "该问题考察在没有孪生顶点的条件下，是否仍有无穷多个不同构的图能够分离两种拉普拉斯等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Monther R. Alfuraidan",
+          "Suliman Khan",
+          "Lorenzo Sauras-Altuzarra"
+        ],
+        "locator": "§9, Problem 30, printed and PDF p. 27, “Do there exist infinite families of connected twin-free graphs …?”",
+        "path": "README.md",
+        "prior_credit": "Table 2 of the source gives finite examples for both equality directions. TrureTuring subsequently proves the infinite-family assertion in TwinFreeThetaSeparation.result by constructing a family in the Laplacian equality direction.",
+        "revision": "3f8e2eeafc57bfa5db53cad2a6ba3e62742bbe22",
+        "sha256": "97efcfe615d388bde06c3dad9c070ae169d0591b7806edd20ebd8375db321037"
+      },
+      "state": "preparing",
+      "target_digest": "9e87375c3f55b871685297c9e6cde62d3f00214be4dbbd1f0f2a2458b46a405f"
+    }
+  }
 }
