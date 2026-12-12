@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equal indices are unrestricted by the comparison. Graphs of the same order can be nonisomorphic, and the target compares graph isomorphism directly.",
+      "clause": "family-up-to-isomorphism",
+      "conclusion": "Distinct indices yield distinct graph isomorphism classes. This represents infinitely many pairwise nonisomorphic qualifying graphs, independent of vertex labels.",
+      "definitions": "A simple graph on a finite initial segment has neither loops nor multiple edges. A graph isomorphism between two carriers is an adjacency-preserving equivalence.",
+      "dependencies": "The dependent finite carrier, simple graph type, connectedness predicate, and graph isomorphism are taken from Lean and Mathlib.",
+      "hypotheses": "Each member is a finite simple connected graph and has no twins. The connectivity and twin-free conjuncts apply separately at every natural index.",
+      "nonvacuity": "The index type is the full infinite set of natural numbers. A sequence that repeats an isomorphism class cannot satisfy the comparison across all distinct indices.",
+      "quantifiers": "The vertex counts and the dependent graph sequence are existentially quantified over all natural indices. Nonisomorphism is required for every pair of distinct indices.",
+      "scope_and_credit": "Problem 30 asks for an infinite family in the 2026 preprint by Alfuraidan, Khan, and Sauras-Altuzarra. The informal and formal formulations both count graphs up to isomorphism.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pair test covers adjacent true twins and nonadjacent false twins. The distinctness premise excludes comparing a vertex to itself.",
+      "clause": "connected-twin-free",
+      "conclusion": "No two distinct vertices have identical neighborhoods after the mutual deletion, so the graph has no nontrivial twin class.",
+      "definitions": "For each pair, remove the second vertex from the first open neighborhood and the first vertex from the second open neighborhood. Twin-freeness requires the resulting sets to differ.",
+      "dependencies": "The target uses the Mathlib open neighborhood set and standard set difference and singleton operations. Connectedness is enforced in the target declaration.",
+      "hypotheses": "Each graph is connected. Within that graph the premise that the two vertices are distinct is precisely the restriction in Definition One.",
+      "nonvacuity": "Whenever a connected graph contains two or more vertices, the restriction tests actual vertex pairs. A singleton has no distinct pair.",
+      "quantifiers": "Connectedness and twin-freeness apply to every graph in the family. The twin condition tests every pair of distinct vertices of each graph.",
+      "scope_and_credit": "This is the negation of the pairwise twin relation of Definition One in the Alfuraidan, Khan, and Sauras-Altuzarra preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree matrices for both operators are the same, and isolated entries contribute zero degree. The opposite signs affect the adjacency term.",
+      "clause": "laplacian-operators",
+      "conclusion": "The multiplicity functions are applied to the ordinary Laplacian and the signless Laplacian in the two corresponding places of the target.",
+      "definitions": "The degree matrix is diagonal with vertex degrees on its diagonal. Subtraction of the adjacency matrix gives the Laplacian and addition gives the signless Laplacian.",
+      "dependencies": "The ordinary Laplacian uses Mathlib lapMatrix. The signless Laplacian sums the Mathlib degree and adjacency matrices over the reals.",
+      "hypotheses": "Finite simple undirected graphs furnish the adjacency and degree matrices. The two matrices are real symmetric on the finite carrier.",
+      "nonvacuity": "The matrix inputs are determined by all adjacencies of each witness graph, so no arbitrary substitute spectrum can satisfy this obligation.",
+      "quantifiers": "For each graph in the family the two matrices are indexed by its own finite vertex set, and their entries are interpreted over the real numbers.",
+      "scope_and_credit": "The conventions come from Section Two, subsection Two, of the source preprint. The expression for the signless operator is explicit in the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The nonzero eigenspace test omits noneigenvalues. For a connected graph the real symmetric operators act on a nonempty finite vertex space and have a real eigenvalue.",
+      "clause": "maximum-eigenspace-multiplicity",
+      "conclusion": "The supremum of the possible finite dimensions equals the largest multiplicity attained by an eigenvalue, as required by the paper.",
+      "definitions": "At each scalar the eigenspace is the kernel of the corresponding shift by a multiple of the identity. Its multiplicity is its real vector space dimension.",
+      "dependencies": "The linear map of a matrix, the kernel of a linear map, and the finite rank of a submodule implement the eigenspace dimension.",
+      "hypotheses": "The matrices come from a finite simple graph and act on real vertex functions. Their eigenspaces are finite dimensional.",
+      "nonvacuity": "Each real symmetric matrix on a nonzero finite dimensional real space has an eigenvalue. The possible dimensions are bounded by the number of vertices.",
+      "quantifiers": "For each of the two real symmetric matrices, the maximum is taken over all real scalars with a nonzero eigenspace.",
+      "scope_and_credit": "The maximum over eigenvalue multiplicities is defined in the introduction and Section Two of the preprint, and is independent of the order of the eigenvalues.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set can resolve a singleton. For two distinct vertices there is at least one landmark in the full vertex set that distinguishes them.",
+      "clause": "resolving-sets-and-metric-dimension",
+      "conclusion": "The natural infimum of the cardinalities of the resolving sets is the metric dimension of the graph.",
+      "definitions": "A vertex is represented by its distances to the vertices of the set. Equality as functions on the set means equality in every distance coordinate.",
+      "dependencies": "The finite subtype of landmarks indexes the distance map. The target uses Mathlib graph distance and minimum cardinality via natural infimum.",
+      "hypotheses": "The graph is finite and connected, so Mathlib graph distance agrees with the length of a shortest path between every pair of vertices.",
+      "nonvacuity": "The full vertex set resolves a connected graph because the distance from a vertex to itself is zero and to a distinct vertex is positive.",
+      "quantifiers": "For a candidate finite landmark set, the distance functions must be injective across the full vertex set. The minimum ranges over all qualifying sets.",
+      "scope_and_credit": "The target reproduces the definition in Section Two, subsection One, of the preprint, with distance coordinates indexed by landmark vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When both equalities hold or both fail the disjunction is false. An infinite family with varying alternatives has an infinite subfamily of at least one alternative.",
+      "clause": "exactly-one-equality",
+      "conclusion": "Every witness satisfies exactly one equality. An infinite family whose members all satisfy the ordinary Laplacian alternative therefore proves the existential claim.",
+      "definitions": "The first alternative pairs Laplacian equality with signless Laplacian inequality. The second pairs signless Laplacian equality with Laplacian inequality.",
+      "dependencies": "The two maximum multiplicities and resolving-set metric dimension are the quantities in the frozen definitions. Both disjuncts compare natural numbers.",
+      "hypotheses": "Each pair of comparisons uses the same graph and its metric dimension. The graph at that index is required to be connected and twin-free.",
+      "nonvacuity": "The condition requires one actual equality together with the failure of the other at every index in an infinite sequence of distinct isomorphism classes.",
+      "quantifiers": "The exclusive choice is evaluated at each natural index after the graph family is chosen. Both alternatives are present in the proposition.",
+      "scope_and_credit": "The authors pose the existence question in Problem 30 and report finite examples of each direction. The fixed Trureturing result constructs an infinite family in the ordinary Laplacian direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d8ada85b00d8defd1d487ef9c50c91458d679073500e482ef2577d99846234fe",
+  "repository": "lean4human/L4H-20261210-051519-1AE5-twin-free-families-separating-laplacian-equalities",
+  "reviewer_operation": "site-review-v6sSXi9GtqUqMTKH8-DBiF9maQ9Q3uSpHHb3_xQgKvo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem 30 and the preliminary definitions in the cited preprint account for the entire frozen proposition. The finite simple connected graph domain, absence of twins, graph isomorphism classes, resolving-set metric dimension, spectral multiplicities, and exclusive alternative all have anchored Lean counterparts. The finite census motivates the existence question, and the fixed later theorem witnesses the ordinary Laplacian alternative for an infinite family.",
+  "source_digest": "97efcfe615d388bde06c3dad9c070ae169d0591b7806edd20ebd8375db321037",
+  "target_id": "proposition"
+}

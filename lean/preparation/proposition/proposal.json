@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a sequence $(G_i)_{i\\in\\mathbb{N}}$ of pairwise nonisomorphic finite, simple, connected, twin-free graphs such that for every $i$ exactly one of $\\operatorname{mm}_L(G_i)=\\dim(G_i)$ and $\\operatorname{mm}_Q(G_i)=\\dim(G_i)$ holds?",
+      "id": "family-up-to-isomorphism",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ orders : ℕ → ℕ,\n    ∃ graphs : (i : ℕ) → SimpleGraph (Fin (orders i)),\n      (∀ i : ℕ, (graphs i).Connected ∧ AKS2610.TwinFree (graphs i) ∧\n        ((AKS2610.mmL (graphs i) = AKS2610.metricDimension (graphs i) ∧\n            AKS2610.mmQ (graphs i) ≠ AKS2610.metricDimension (graphs i)) ∨\n          (AKS2610.mmQ (graphs i) = AKS2610.metricDimension (graphs i) ∧\n            AKS2610.mmL (graphs i) ≠ AKS2610.metricDimension (graphs i)))) ∧\n      (∀ i j : ℕ, i ≠ j → ¬ Nonempty ((graphs i).Iso (graphs j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Writing $N(u)$ for the open neighborhood of $u$, twin-freeness requires $N(u)\\setminus\\{v\\}\\ne N(v)\\setminus\\{u\\}$ for each pair of distinct vertices $u,v$.",
+      "id": "connected-twin-free",
+      "lean_fragment": "def AKS2610.TwinFree {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∀ u v, u ≠ v → G.neighborSet u \\ {v} ≠ G.neighborSet v \\ {u}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $A(G)$ for the adjacency matrix and $D(G)$ for the diagonal degree matrix. The Laplacian is $L(G)=D(G)-A(G)$ and the signless Laplacian is $Q(G)=D(G)+A(G)$.",
+      "id": "laplacian-operators",
+      "lean_fragment": "noncomputable def AKS2610.signlessLaplacian {n : ℕ} (G : SimpleGraph (Fin n)) :\n    Matrix (Fin n) (Fin n) ℝ := by\n  classical\n  exact G.degMatrix ℝ + G.adjMatrix ℝ\n\nnoncomputable def AKS2610.mmL {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ := by\n  classical\n  exact AKS2610.maximumMultiplicity (G.lapMatrix ℝ)\n\nnoncomputable def AKS2610.mmQ {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ :=\n  AKS2610.maximumMultiplicity (AKS2610.signlessLaplacian G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $X\\in\\{L,Q\\}$, let $\\operatorname{mm}_X(G)$ be the maximum dimension of a real eigenspace of $X(G)$.",
+      "id": "maximum-eigenspace-multiplicity",
+      "lean_fragment": "noncomputable def AKS2610.eigenspace {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ)\n    (eigenvalue : ℝ) : Submodule ℝ (Fin n → ℝ) :=\n  LinearMap.ker (Matrix.toLin' M - eigenvalue • LinearMap.id)\n\n/-- Maximize geometric multiplicity over all real eigenvalues. -/\nnoncomputable def AKS2610.maximumMultiplicity {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) : ℕ :=\n  sSup {m : ℕ | ∃ eigenvalue : ℝ, AKS2610.eigenspace M eigenvalue ≠ ⊥ ∧\n    m = Module.finrank ℝ (AKS2610.eigenspace M eigenvalue)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The metric dimension $\\dim(G)$ is the minimum size of a vertex set $S$ for which the vectors $(d_G(v,s))_{s\\in S}$ are distinct for distinct vertices $v$, with $d_G$ the shortest-path distance.",
+      "id": "resolving-sets-and-metric-dimension",
+      "lean_fragment": "def AKS2610.Resolves {n : ℕ} (G : SimpleGraph (Fin n)) (S : Finset (Fin n)) : Prop :=\n  Function.Injective (fun u : Fin n => fun s : S => G.dist u s.val)\n\n/-- The minimum cardinality of a resolving set in a connected graph. -/\nnoncomputable def AKS2610.metricDimension {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ :=\n  sInf {m : ℕ | ∃ S : Finset (Fin n), AKS2610.Resolves G S ∧ m = S.card}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $i$ exactly one of $\\operatorname{mm}_L(G_i)=\\dim(G_i)$ and $\\operatorname{mm}_Q(G_i)=\\dim(G_i)$ holds?",
+      "id": "exactly-one-equality",
+      "lean_fragment": "      (∀ i : ℕ, (graphs i).Connected ∧ AKS2610.TwinFree (graphs i) ∧\n        ((AKS2610.mmL (graphs i) = AKS2610.metricDimension (graphs i) ∧\n            AKS2610.mmQ (graphs i) ≠ AKS2610.metricDimension (graphs i)) ∨\n          (AKS2610.mmQ (graphs i) = AKS2610.metricDimension (graphs i) ∧\n            AKS2610.mmL (graphs i) ≠ AKS2610.metricDimension (graphs i)))) ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3f8e2eeafc57bfa5db53cad2a6ba3e62742bbe22",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the existence of an infinite sequence of finite simple connected twin-free graphs, pairwise nonisomorphic, each satisfying exactly one of the two equalities with metric dimension.",
+      "credit": "Monther R. Alfuraidan, Suliman Khan, and Lorenzo Sauras-Altuzarra posed Problem 30 and reported finite examples in both directions. Trureturing later supplied the infinite family in the ordinary Laplacian direction.",
+      "motivation": "The preprint finds finite connected twin-free graphs in which just one Laplacian equality holds. The question asks whether that separation occurs in infinitely many isomorphism classes.",
+      "statement": "Does there exist a sequence $(G_i)_{i\\in\\mathbb{N}}$ of pairwise nonisomorphic finite, simple, connected, twin-free graphs such that for every $i$ exactly one of $\\operatorname{mm}_L(G_i)=\\dim(G_i)$ and $\\operatorname{mm}_Q(G_i)=\\dim(G_i)$ holds?",
+      "title": "Alfuraidan–Khan–Sauras-Altuzarra Problem 30 on Laplacian equalities in twin-free graphs"
+    },
+    "zh": {
+      "contribution": "目标刻画一个由两两不同构的有限连通无孪生简单图组成的无限序列。每个图的度量维数恰好等于两种拉普拉斯矩阵之一的最大特征值重数。",
+      "credit": "Monther R. Alfuraidan、Suliman Khan 与 Lorenzo Sauras-Altuzarra 在问题三十中提出原问题，并给出两种方向的有限例子。Trureturing 后来给出普通拉普拉斯矩阵取等的无限图族。",
+      "motivation": "预印本列举了恰好满足一种拉普拉斯等式的有限连通无孪生图。这个问题追问这种分离是否发生在无穷多个不同的图同构类中。",
+      "statement": "是否存在由两两不同构的有限连通无孪生简单图组成的序列 $(G_i)_{i\\in\\mathbb{N}}$，使得对每个 $i$，$\\operatorname{mm}_L(G_i)=\\dim(G_i)$ 与 $\\operatorname{mm}_Q(G_i)=\\dim(G_i)$ 恰有一个成立？",
+      "title": "Alfuraidan、Khan 与 Sauras-Altuzarra 关于无孪生图的拉普拉斯等式问题 30"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-051519-1AE5-twin-free-families-separating-laplacian-equalities",
+  "review_scope": {
+    "boundary_cases": "Connectedness gives nonempty vertex sets and meaningful shortest-path distances. The pairwise comparison applies across distinct indices, and satisfying both equalities fails the exclusive condition.",
+    "correspondence": {
+      "conclusion": "The existential conclusion requires infinitely many isomorphism classes with exactly one equality per graph. A single uniform equality direction suffices to witness this existence.",
+      "correspondence": "The indexed finite graphs and pairwise exclusion of graph isomorphisms implement infinitude. The two disjuncts use the actual graph distances and the actual matrix eigenspace dimensions.",
+      "definitions": "Sections One and Two fix the matrices, real eigenspace dimensions, shortest-path distance, resolving sets, and the absence of both true and false twins.",
+      "hypotheses": "The paper assumes finite simple graphs and expressly requires connectivity and twin-freeness for every graph in Problem 30. The target enforces all these conditions at each index.",
+      "reviewer": "site-review-v6sSXi9GtqUqMTKH8-DBiF9maQ9Q3uSpHHb3_xQgKvo",
+      "scope": "The target registers Problem 30 as posed by the original authors. The paper reports a finite census, and the fixed Trureturing declaration supplies a later infinite-family solution.",
+      "source_statement": "Problem 30 of the 2026 preprint asks whether infinitely many connected twin-free graphs can satisfy exactly one of the two equalities between maximum Laplacian eigenspace multiplicity and metric dimension."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the spectral, distance, and twin predicates locally. The fixed upstream proof is a separate citation for the affirmative result.",
+    "domains": "The indices and finite vertex counts are natural numbers. Vertices lie in the corresponding finite carrier, and eigenvalues and eigenspaces are real.",
+    "nonvacuity": "There are infinitely many index pairs to test. Resolving sets exist because the whole vertex set resolves, and the real symmetric Laplacians have real eigenvalues on each connected graph.",
+    "preparer": "site-publication-3f8e2eeafc57bfa5db53cad2a6ba3e62742bbe22",
+    "reviewer": "site-review-v6sSXi9GtqUqMTKH8-DBiF9maQ9Q3uSpHHb3_xQgKvo",
+    "source_sha256": "97efcfe615d388bde06c3dad9c070ae169d0591b7806edd20ebd8375db321037",
+    "target_digest": "9e87375c3f55b871685297c9e6cde62d3f00214be4dbbd1f0f2a2458b46a405f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Monther R. Alfuraidan",
+      "Suliman Khan",
+      "Lorenzo Sauras-Altuzarra"
+    ],
+    "locator": "§9, Problem 30, printed and PDF p. 27, “Do there exist infinite families of connected twin-free graphs …?”",
+    "path": "README.md",
+    "prior_credit": "Table 2 of the source gives finite examples for both equality directions. TrureTuring subsequently proves the infinite-family assertion in TwinFreeThetaSeparation.result by constructing a family in the Laplacian equality direction.",
+    "revision": "3f8e2eeafc57bfa5db53cad2a6ba3e62742bbe22",
+    "sha256": "97efcfe615d388bde06c3dad9c070ae169d0591b7806edd20ebd8375db321037"
+  },
+  "source_digest": "97efcfe615d388bde06c3dad9c070ae169d0591b7806edd20ebd8375db321037",
+  "sources": {
+    "README.md": {
+      "sha256": "97efcfe615d388bde06c3dad9c070ae169d0591b7806edd20ebd8375db321037"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Distinct vertices have different neighborhoods after deleting each other. -/\ndef AKS2610.TwinFree {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∀ u v, u ≠ v → G.neighborSet u \\ {v} ≠ G.neighborSet v \\ {u}\n\n/-- Distances to the chosen vertices give an injective representation. -/\ndef AKS2610.Resolves {n : ℕ} (G : SimpleGraph (Fin n)) (S : Finset (Fin n)) : Prop :=\n  Function.Injective (fun u : Fin n => fun s : S => G.dist u s.val)\n\n/-- The minimum cardinality of a resolving set in a connected graph. -/\nnoncomputable def AKS2610.metricDimension {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ :=\n  sInf {m : ℕ | ∃ S : Finset (Fin n), AKS2610.Resolves G S ∧ m = S.card}\n\n/-- The real eigenspace at a scalar is the kernel of the shifted operator. -/\nnoncomputable def AKS2610.eigenspace {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ)\n    (eigenvalue : ℝ) : Submodule ℝ (Fin n → ℝ) :=\n  LinearMap.ker (Matrix.toLin' M - eigenvalue • LinearMap.id)\n\n/-- Maximize geometric multiplicity over all real eigenvalues. -/\nnoncomputable def AKS2610.maximumMultiplicity {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) : ℕ :=\n  sSup {m : ℕ | ∃ eigenvalue : ℝ, AKS2610.eigenspace M eigenvalue ≠ ⊥ ∧\n    m = Module.finrank ℝ (AKS2610.eigenspace M eigenvalue)}\n\nnoncomputable def AKS2610.signlessLaplacian {n : ℕ} (G : SimpleGraph (Fin n)) :\n    Matrix (Fin n) (Fin n) ℝ := by\n  classical\n  exact G.degMatrix ℝ + G.adjMatrix ℝ\n\nnoncomputable def AKS2610.mmL {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ := by\n  classical\n  exact AKS2610.maximumMultiplicity (G.lapMatrix ℝ)\n\nnoncomputable def AKS2610.mmQ {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ :=\n  AKS2610.maximumMultiplicity (AKS2610.signlessLaplacian G)\n\n/-- Problem 30 from arXiv:2610.26875v1. -/\ndef wishpool_target_prop : Prop :=\n  ∃ orders : ℕ → ℕ,\n    ∃ graphs : (i : ℕ) → SimpleGraph (Fin (orders i)),\n      (∀ i : ℕ, (graphs i).Connected ∧ AKS2610.TwinFree (graphs i) ∧\n        ((AKS2610.mmL (graphs i) = AKS2610.metricDimension (graphs i) ∧\n            AKS2610.mmQ (graphs i) ≠ AKS2610.metricDimension (graphs i)) ∨\n          (AKS2610.mmQ (graphs i) = AKS2610.metricDimension (graphs i) ∧\n            AKS2610.mmL (graphs i) ≠ AKS2610.metricDimension (graphs i)))) ∧\n      (∀ i j : ℕ, i ≠ j → ¬ Nonempty ((graphs i).Iso (graphs j)))\n",
+    "state": "preparing",
+    "target_digest": "9e87375c3f55b871685297c9e6cde62d3f00214be4dbbd1f0f2a2458b46a405f"
+  },
+  "target_id": "proposition"
+}
