@@ -66,10 +66,17 @@ private theorem metricDimension_eq {n : ℕ} (G : SimpleGraph (Fin n)) :
   unfold AKS2610.metricDimension TwinFreeThetaStructure.metricDimension
   refine congrArg (fun sizes : Set ℕ => sInf sizes) (Set.ext ?_)
   intro m
-  first
-  | simp only [Set.mem_setOf_eq, AKS2610.Resolves, Function.Injective, funext_iff,
-      Subtype.forall, and_comm, eq_comm] <;> done
-  | simp only [Set.mem_setOf_eq, resolves_iff_distinguishes, Subtype.exists, and_comm, eq_comm]
+  change (∃ S : Finset (Fin n), AKS2610.Resolves G S ∧ m = S.card) ↔
+    (∃ S : Finset (Fin n), TwinFreeThetaStructure.ResolvingSet G S ∧ S.card = m)
+  constructor
+  · rintro ⟨S, hS, hm⟩
+    refine ⟨S, ?_, hm.symm⟩
+    intro u v huv
+    exact hS huv
+  · rintro ⟨S, hS, hm⟩
+    refine ⟨S, ?_, hm.symm⟩
+    intro u v huv
+    exact hS u v huv
 
 theorem wishpool_solution : wishpool_target_prop := by
   have upstream := TwinFreeThetaSeparation.result
@@ -80,6 +87,7 @@ theorem wishpool_solution : wishpool_target_prop := by
   intro i
   obtain ⟨hconnected, htwin, hseparates⟩ := hgraphs i
   have htwin_target : AKS2610.TwinFree (graphs i) := by
-    simpa only [AKS2610.TwinFree, TwinFreeThetaStructure.TwinFree] using htwin
+    intro u v huv hsame
+    exact htwin u v ⟨huv, hsame⟩
   refine ⟨hconnected, htwin_target, ?_⟩
   simpa only [mmL_eq, mmQ_eq, metricDimension_eq] using hseparates
